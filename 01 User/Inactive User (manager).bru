@@ -1,0 +1,29 @@
+meta {
+  name: Inactive User (manager)
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/users/inactive-user
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  "{{customerId}}"
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  Body la mot chuoi UUID tran. Sau request nay customer bi khoa -> chay Active User ngay sau do.
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Create Product
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/products
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "name": "iPhone 15 {{$timestamp}}",
+    "description": "Dien thoai Apple",
+    "price": 20000000,
+    "stock": 100,
+    "brandId": "{{brandId}}",
+    "categoryId": "{{categoryId}}"
+  }
+}
+
+script:post-response {
+  const r = res.getBody().result || res.getBody();
+  if (r.productId) bru.setVar("productId", r.productId);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.be.oneOf([201]);
+  });
+}
+

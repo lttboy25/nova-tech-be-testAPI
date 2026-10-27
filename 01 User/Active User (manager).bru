@@ -1,0 +1,26 @@
+meta {
+  name: Active User (manager)
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/users/active-user
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  "{{customerId}}"
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

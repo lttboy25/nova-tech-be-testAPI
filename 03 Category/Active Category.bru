@@ -1,0 +1,26 @@
+meta {
+  name: Active Category
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/categories/active
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  "{{categoryId}}"
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

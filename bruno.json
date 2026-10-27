@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Nova_tech",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Delete Image
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/products/{{productId}}/images/{{imageId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.getStatus()).to.be.oneOf([204]);
+  });
+}
+

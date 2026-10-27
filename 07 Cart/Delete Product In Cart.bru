@@ -1,0 +1,25 @@
+meta {
+  name: Delete Product In Cart
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/v1/cart/product/{{productId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  Xoa xong hay chay lai Add Product To Cart + Get Cart de tao don o folder 08.
+}

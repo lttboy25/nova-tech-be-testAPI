@@ -1,0 +1,35 @@
+meta {
+  name: My Profile (customer)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/users/my
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+vars:pre-request {
+  customerToken: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0dW5ndGhhbmg4OTM3QGdtYWlsLmNvbSIsInJvbGUiOiJNQU5BR0VSIiwiaXNzIjoibm92YS10ZWNoIiwiZXhwIjoxNzkzMTExNDE2LCJ1c2VySWQiOiIyNGFlMmU2My0wMDUxLTRlNmEtOGRiMi1mYjc4M2ZlYjMyOTciLCJpYXQiOjE3OTMxMDk2MTYsImp0aSI6IjRiOTg4YWM3LWIxMmEtNGNhZC05NTU4LWQ5YWM4YTYxN2Q1MCJ9.R4-F_S5EFhsUh-ovoFLILzJDDV-hfwWj9qcCoCl8I6a8a8CvmIhlDntHuPIB-nFFAJyR-AtPT4ZF6IlFcrPWbA
+}
+
+script:post-response {
+  const r = res.getBody().result || res.getBody();
+  const id = r.id || r.userId;
+  if (id) bru.setVar("customerId", id);
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  Luu customerId de Manager khoa/mo khoa.
+}

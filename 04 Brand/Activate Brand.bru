@@ -1,0 +1,22 @@
+meta {
+  name: Activate Brand
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/brands/{{brandId}}/activate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

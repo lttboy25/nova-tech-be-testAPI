@@ -1,0 +1,28 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refreshToken": "{{customerRefreshToken}}"
+  }
+}
+
+script:post-response {
+  const r = res.getBody().result;
+  if (r) { bru.setVar("customerToken", r.accessToken); bru.setVar("customerRefreshToken", r.refreshToken); }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

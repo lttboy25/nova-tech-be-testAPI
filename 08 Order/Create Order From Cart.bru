@@ -1,0 +1,33 @@
+meta {
+  name: Create Order From Cart
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/order/from-cart
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "cartItemIds": ["{{cartItemId}}"]
+  }
+}
+
+script:post-response {
+  const r = res.getBody().result || res.getBody();
+  if (r.orderId) bru.setVar("orderId", r.orderId);
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

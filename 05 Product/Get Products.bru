@@ -1,0 +1,40 @@
+meta {
+  name: Get Products
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/products?page=0&size=10&sortBy=createdAt&sortDir=desc&includeDeleted=false
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 10
+  sortBy: createdAt
+  sortDir: desc
+  includeDeleted: false
+  ~keyword: iphone
+  ~categoryId: {{categoryId}}
+  ~brandId: {{brandId}}
+  ~minPrice: 1000000
+  ~maxPrice: 50000000
+  ~status: ACTIVE
+  ~outOfStock: true
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  status = ACTIVE | INACTIVE | OUT_OF_STOCK. sortBy: createdAt | price | name. Bo dau ~ de bat bo loc / loc het hang.
+}

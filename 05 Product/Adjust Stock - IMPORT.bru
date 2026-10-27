@@ -1,0 +1,32 @@
+meta {
+  name: Adjust Stock - IMPORT
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/products/{{productId}}/stock
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "type": "IMPORT",
+    "quantity": 10
+  }
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.getStatus()).to.be.oneOf([204]);
+  });
+}
+
+docs {
+  type = IMPORT (tang) | SALE (giam)
+}

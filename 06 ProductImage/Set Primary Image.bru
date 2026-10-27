@@ -1,0 +1,22 @@
+meta {
+  name: Set Primary Image
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/products/{{productId}}/images/{{imageId}}/primary
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.getStatus()).to.be.oneOf([204]);
+  });
+}
+

@@ -1,0 +1,35 @@
+meta {
+  name: Create Brand
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/brands
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:multipart-form {
+  brand: {"brandName":"Apple {{$timestamp}}","description":"Thuong hieu Apple"}
+  ~logo: @file(logo.png)
+}
+
+script:post-response {
+  const r = res.getBody().result || res.getBody();
+  if (r.brandId) bru.setVar("brandId", r.brandId);
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.getStatus()).to.be.oneOf([201]);
+  });
+}
+
+docs {
+  Part `brand` la chuoi JSON. Part `logo` tuy chon: bo dau ~ va chon file anh that.
+}

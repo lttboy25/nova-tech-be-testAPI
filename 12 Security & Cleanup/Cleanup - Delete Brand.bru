@@ -1,0 +1,22 @@
+meta {
+  name: Cleanup - Delete Brand
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/brands/{{brandId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 204/400/409", function () {
+    expect(res.getStatus()).to.be.oneOf([204, 400, 409]);
+  });
+}
+

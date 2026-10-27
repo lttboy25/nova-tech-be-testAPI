@@ -1,0 +1,22 @@
+meta {
+  name: Category Revenue
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/statistics/category-revenue
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

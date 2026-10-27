@@ -1,0 +1,29 @@
+meta {
+  name: Adjust Stock - SALE
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/products/{{productId}}/stock
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "type": "SALE",
+    "quantity": 5
+  }
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.getStatus()).to.be.oneOf([204]);
+  });
+}
+

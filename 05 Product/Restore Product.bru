@@ -1,0 +1,25 @@
+meta {
+  name: Restore Product
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/products/{{productId}}/restore
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.getStatus()).to.be.oneOf([204]);
+  });
+}
+
+docs {
+  Khoi phuc san pham sau khi xoa mem - bat buoc chay de cac folder sau dung duoc productId.
+}

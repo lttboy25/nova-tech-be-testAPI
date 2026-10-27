@@ -1,0 +1,31 @@
+meta {
+  name: Update Profile
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/users/update
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Nguyen Van A",
+    "username": "nguyenvana",
+    "address": "123 Le Loi, Ho Chi Minh",
+    "phone": "0900000009"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

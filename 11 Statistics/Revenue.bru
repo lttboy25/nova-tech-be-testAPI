@@ -1,0 +1,31 @@
+meta {
+  name: Revenue
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/statistics/revenue?period=MONTH
+  body: none
+  auth: bearer
+}
+
+params:query {
+  period: MONTH
+  ~from: 2026-01-01T00:00:00
+  ~to: 2026-12-31T23:59:59
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  period = DAY | MONTH | YEAR
+}

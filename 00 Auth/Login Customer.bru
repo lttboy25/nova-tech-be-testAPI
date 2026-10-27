@@ -1,0 +1,29 @@
+meta {
+  name: Login Customer
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "esharkmail@gmail.com",
+    "password": "123456"
+  }
+}
+
+script:post-response {
+  const r = res.getBody().result;
+  if (r) { bru.setVar("customerToken", r.accessToken); bru.setVar("customerRefreshToken", r.refreshToken); }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

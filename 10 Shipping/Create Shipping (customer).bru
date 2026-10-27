@@ -1,0 +1,40 @@
+meta {
+  name: Create Shipping (customer)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/shippings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "recipientName": "Nguyen Van A",
+    "recipientPhone": "0900000009",
+    "shippingAddress": "123 Le Loi, Ho Chi Minh",
+    "shippingMethod": "EXPRESS"
+  }
+}
+
+script:post-response {
+  const r = res.getBody().result || res.getBody();
+  if (r.shippingId || r.id) bru.setVar("shippingId", r.shippingId || r.id);
+}
+
+tests {
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+}
+
+docs {
+  shippingMethod = STANDARD | EXPRESS
+}

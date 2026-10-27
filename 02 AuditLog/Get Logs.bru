@@ -1,0 +1,39 @@
+meta {
+  name: Get Logs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/audit-logs?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 10
+  ~userId: {{customerId}}
+  ~action: LOGIN
+  ~from: 2026-01-01T00:00:00
+  ~to: 2026-12-31T23:59:59
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+script:post-response {
+  const c = (res.getBody().result||{}).content;
+  if (c && c.length) bru.setVar("logId", c[0].logId);
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  action = CREATE | UPDATE | DELETE | LOGIN | LOGOUT. Bo dau ~ de bat bo loc.
+}

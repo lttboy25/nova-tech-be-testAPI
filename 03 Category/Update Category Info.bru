@@ -1,0 +1,30 @@
+meta {
+  name: Update Category Info
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/categories/info
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "cateId": "{{categoryId}}",
+    "categoryName": "Laptop Updated",
+    "description": "Mo ta moi"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

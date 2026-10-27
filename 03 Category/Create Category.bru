@@ -1,0 +1,35 @@
+meta {
+  name: Create Category
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "categoryName": "Laptop {{$timestamp}}",
+    "description": "Danh muc laptop cac loai",
+    "status": "ACTIVE"
+  }
+}
+
+script:post-response {
+  const r = res.getBody().result || res.getBody();
+  if (r.categoryId || r.cateId || r.id) bru.setVar("categoryId", r.categoryId || r.cateId || r.id);
+}
+
+tests {
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+}
+

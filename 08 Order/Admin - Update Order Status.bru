@@ -1,0 +1,29 @@
+meta {
+  name: Admin - Update Order Status
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/v1/order/admin/{{orderId}}?status=CONFIRMED
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: CONFIRMED
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  PENDING -> CONFIRMED -> SHIPPING -> DELIVERED
+}

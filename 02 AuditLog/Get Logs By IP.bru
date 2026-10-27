@@ -1,0 +1,30 @@
+meta {
+  name: Get Logs By IP
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/audit-logs/ip/127.0.0.1?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 10
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  Neu chay local bang IPv6 hay thu 0:0:0:0:0:0:0:1
+}

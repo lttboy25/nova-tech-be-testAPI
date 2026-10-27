@@ -1,0 +1,18 @@
+meta {
+  name: Khong token - mong doi 401
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/users/my
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.be.oneOf([401]);
+  });
+}
+

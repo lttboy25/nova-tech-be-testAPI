@@ -1,0 +1,26 @@
+meta {
+  name: Best Sellers
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/statistics/best-sellers?limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  limit: 10
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

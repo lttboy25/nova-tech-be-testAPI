@@ -1,0 +1,33 @@
+meta {
+  name: Admin - Get All Orders
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/v1/order/admin?page=0&size=10
+  body: json
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 10
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "status": "PENDING"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+

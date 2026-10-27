@@ -1,0 +1,27 @@
+meta {
+  name: Update Quantity
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/v1/cart?cartItem={{cartItemId}}&quantity=2
+  body: none
+  auth: bearer
+}
+
+params:query {
+  cartItem: {{cartItemId}}
+  quantity: 2
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
