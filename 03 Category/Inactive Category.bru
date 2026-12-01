@@ -5,8 +5,8 @@ meta {
 }
 
 put {
-  url: {{baseUrl}}/categories/inactive
-  body: json
+  url: {{baseUrl}}/categories/{{categoryId}}/inactive
+  body: none
   auth: bearer
 }
 
@@ -14,13 +14,8 @@ auth:bearer {
   token: {{managerToken}}
 }
 
-body:json {
-  "{{categoryId}}"
-}
-
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
 }
-

@@ -1,0 +1,22 @@
+meta {
+  name: Get Products - lọc theo khoảng giá
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/products?minPrice=10000000&maxPrice=20000000&page=0&size=5
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("giá nằm trong khoảng", function () {
+    const d = res.getBody().data;
+    d.content.forEach(function (p) { expect(p.price).to.be.least(10000000); expect(p.price).to.be.below(20000001); });
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Update Quantity - vượt tồn kho, mong đợi 400
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/cart?cartItem={{cartItemId}}&quantity=9999
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

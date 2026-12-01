@@ -1,0 +1,31 @@
+meta {
+  name: Update Status SHIPPING - đơn chưa xác nhận, mong đợi 400
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/shippings/{{shippingId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "status": "SHIPPING"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}
+
+docs {
+  Chỉ được bắt đầu giao khi đơn đã CONFIRMED.
+}

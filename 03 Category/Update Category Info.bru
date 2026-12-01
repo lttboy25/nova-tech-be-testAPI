@@ -5,7 +5,7 @@ meta {
 }
 
 put {
-  url: {{baseUrl}}/categories/info
+  url: {{baseUrl}}/categories/{{categoryId}}
   body: json
   auth: bearer
 }
@@ -16,9 +16,8 @@ auth:bearer {
 
 body:json {
   {
-    "cateId": "{{categoryId}}",
-    "categoryName": "Laptop Updated",
-    "description": "Mo ta moi"
+    "categoryName": "Danh mục kiểm thử {{runTag}} sửa",
+    "description": "Đã cập nhật"
   }
 }
 
@@ -26,5 +25,9 @@ tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("đã đổi tên", function () {
+    const d = res.getBody().data;
+    expect(d.categoryName).to.include("sửa");
+  });
+}

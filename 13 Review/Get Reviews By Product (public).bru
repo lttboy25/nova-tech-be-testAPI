@@ -1,0 +1,22 @@
+meta {
+  name: Get Reviews By Product (public)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/reviews/product/{{productId}}?page=0&size=5
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("có 1 đánh giá", function () {
+    const d = res.getBody().data;
+    expect(d.totalElements).to.equal(1);
+  });
+}

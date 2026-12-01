@@ -1,7 +1,7 @@
 meta {
   name: Adjust Stock - IMPORT
   type: http
-  seq: 5
+  seq: 11
 }
 
 patch {
@@ -22,11 +22,7 @@ body:json {
 }
 
 tests {
-  test("status 204", function () {
-    expect(res.getStatus()).to.be.oneOf([204]);
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
-
-docs {
-  type = IMPORT (tang) | SALE (giam)
 }

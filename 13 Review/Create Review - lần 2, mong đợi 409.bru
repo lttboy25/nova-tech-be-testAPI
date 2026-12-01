@@ -1,0 +1,28 @@
+meta {
+  name: Create Review - lần 2, mong đợi 409
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/reviews/product/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "rating": 4,
+    "comment": "Đánh giá trùng"
+  }
+}
+
+tests {
+  test("status 409", function () {
+    expect(res.getStatus()).to.be.oneOf([409]);
+  });
+}

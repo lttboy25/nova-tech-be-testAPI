@@ -1,0 +1,21 @@
+meta {
+  name: Admin - chuyển ngược về PENDING, mong đợi 400
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}/order/admin/{{orderId}}?status=PENDING
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

@@ -1,11 +1,11 @@
 meta {
   name: Get Order Detail
   type: http
-  seq: 4
+  seq: 6
 }
 
 get {
-  url: {{baseUrl}}/v1/order/{{orderId}}
+  url: {{baseUrl}}/order/{{orderId}}
   body: none
   auth: bearer
 }
@@ -19,4 +19,3 @@ tests {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
 }
-

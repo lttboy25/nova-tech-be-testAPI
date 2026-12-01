@@ -1,0 +1,21 @@
+meta {
+  name: Search Reviews - Customer, mong đợi 403
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/reviews?page=0&size=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.be.oneOf([403]);
+  });
+}

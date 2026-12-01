@@ -1,0 +1,27 @@
+meta {
+  name: Update Actual Delivery - ngày tương lai, mong đợi 400
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/shippings/{{shippingId}}/actual-delivery
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "actualDeliveryDate": "2099-01-01T10:00:00"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

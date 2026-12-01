@@ -1,0 +1,26 @@
+meta {
+  name: Get Order Detail - đơn DELIVERED
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/order/{{orderId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("DELIVERED", function () {
+    const d = res.getBody().data;
+    expect(d.status).to.equal("DELIVERED");
+  });
+}

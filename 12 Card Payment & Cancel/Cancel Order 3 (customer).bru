@@ -1,0 +1,21 @@
+meta {
+  name: Cancel Order 3 (customer)
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/order/{{orderId3}}/cancel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

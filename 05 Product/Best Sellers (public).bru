@@ -1,0 +1,17 @@
+meta {
+  name: Best Sellers (public)
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/products/best-sellers?days=30&limit=8
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

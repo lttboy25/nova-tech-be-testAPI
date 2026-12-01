@@ -1,0 +1,22 @@
+meta {
+  name: Get Products (public)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/products?keyword={{runTag}}&page=0&size=10&sortBy=createdAt&sortDir=desc
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("tìm thấy sản phẩm vừa tạo", function () {
+    const d = res.getBody().data;
+    expect(d.content.length).to.equal(1);
+  });
+}

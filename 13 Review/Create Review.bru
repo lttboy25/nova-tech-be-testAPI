@@ -1,0 +1,38 @@
+meta {
+  name: Create Review
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/reviews/product/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "rating": 5,
+    "comment": "Máy chạy mượt, giao hàng nhanh."
+  }
+}
+
+script:post-response {
+  const d = res.getBody().data;
+  if (d) bru.setVar("reviewId", d.reviewId);
+}
+
+tests {
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+
+  test("5 sao", function () {
+    const d = res.getBody().data;
+    expect(d.rating).to.equal(5);
+  });
+}

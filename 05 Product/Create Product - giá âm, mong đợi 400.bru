@@ -1,0 +1,31 @@
+meta {
+  name: Create Product - giá âm, mong đợi 400
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/products
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "name": "Sai giá",
+    "price": -1,
+    "stock": 1,
+    "brandId": "{{brandId}}",
+    "categoryId": "{{categoryId}}"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

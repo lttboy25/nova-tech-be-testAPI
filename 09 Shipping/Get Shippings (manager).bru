@@ -1,0 +1,21 @@
+meta {
+  name: Get Shippings (manager)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/shippings?status=PENDING&page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

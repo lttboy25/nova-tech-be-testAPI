@@ -5,13 +5,9 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/products/{{productId}}/images?isPrimary=false
-  body: multipartForm
+  url: {{baseUrl}}/products/{{productId}}/images
+  body: multipart-form
   auth: bearer
-}
-
-params:query {
-  isPrimary: false
 }
 
 auth:bearer {
@@ -19,20 +15,21 @@ auth:bearer {
 }
 
 body:multipart-form {
-  file: @file(product.jpg)
+  images: @file(assets/sample.png)
 }
 
 script:post-response {
-  const r = res.getBody().result || res.getBody();
-  if (r.imageId || r.id) bru.setVar("imageId", r.imageId || r.id);
+  const d = res.getBody().data;
+  if (d && d.length) bru.setVar("imageId", d[0].imageId);
 }
 
 tests {
-  test("status 201", function () {
-    expect(res.getStatus()).to.be.oneOf([201]);
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
   });
-}
 
-docs {
-  Chon file anh that trong o `file` truoc khi gui.
+  test("ảnh đầu tiên là ảnh đại diện", function () {
+    const d = res.getBody().data;
+    expect(d[0].isPrimary).to.equal(true);
+  });
 }

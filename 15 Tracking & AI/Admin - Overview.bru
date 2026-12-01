@@ -1,0 +1,26 @@
+meta {
+  name: Admin - Overview
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/admin/tracking/overview?days=7
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+script:pre-request {
+  // đặt biến môi trường skipTrackingAi = true nếu chưa cấu hình MongoDB và khóa AI
+  if (bru.getEnvVar("skipTrackingAi") === "true") bru.runner.skipRequest();
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Refresh bằng token đã thu hồi - mong đợi lỗi
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refreshToken": "{{customerRefreshToken}}"
+  }
+}
+
+tests {
+  test("status 400/401", function () {
+    expect(res.getStatus()).to.be.oneOf([400, 401]);
+  });
+}

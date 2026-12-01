@@ -1,7 +1,7 @@
 meta {
   name: Login Manager
   type: http
-  seq: 2
+  seq: 1
 }
 
 post {
@@ -12,22 +12,36 @@ post {
 
 body:json {
   {
-    "email": "tungthanh8937@gmail.com",
-    "password": "123456"
+    "email": "{{managerEmail}}",
+    "password": "{{managerPassword}}"
   }
 }
 
+script:pre-request {
+  // mã ngẫu nhiên (chỉ chữ cái) để tên danh mục, sản phẩm không trùng giữa các lần chạy
+  const L = "abcdefghijklmnopqrstuvwxyz";
+  let s = "";
+  for (let i = 0; i < 6; i++) s += L[Math.floor(Math.random() * 26)];
+  bru.setVar("runTag", s);
+}
+
 script:post-response {
-  const r = res.getBody().result;
-  if (r) { bru.setVar("managerToken", r.accessToken); bru.setVar("managerRefreshToken", r.refreshToken); }
+  const d = res.getBody().data;
+  if (d) { bru.setVar("managerToken", d.accessToken); bru.setVar("managerRefreshToken", d.refreshToken); }
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
-docs {
-  Luu managerToken. Tai khoan MANAGER phai co san trong DB.
+  test("success = true", function () {
+    expect(res.getBody().success).to.equal(true);
+  });
+
+  test("có accessToken và refreshToken", function () {
+    const d = res.getBody().data;
+    expect(d.accessToken).to.be.a("string");
+    expect(d.refreshToken).to.be.a("string");
+  });
 }

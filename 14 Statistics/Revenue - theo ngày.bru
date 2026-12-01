@@ -1,0 +1,21 @@
+meta {
+  name: Revenue - theo ngày
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/statistics/revenue?period=DAY
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

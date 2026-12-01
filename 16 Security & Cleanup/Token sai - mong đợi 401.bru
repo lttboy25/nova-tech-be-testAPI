@@ -1,0 +1,21 @@
+meta {
+  name: Token sai - mong đợi 401
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/my
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: abc.def.ghi
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.be.oneOf([401]);
+  });
+}

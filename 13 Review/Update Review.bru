@@ -1,0 +1,33 @@
+meta {
+  name: Update Review
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/reviews/{{reviewId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "rating": 4,
+    "comment": "Dùng một tuần, quạt hơi ồn khi chơi game."
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("4 sao", function () {
+    const d = res.getBody().data;
+    expect(d.rating).to.equal(4);
+  });
+}

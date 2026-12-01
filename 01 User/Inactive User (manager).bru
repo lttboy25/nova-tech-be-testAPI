@@ -1,12 +1,12 @@
 meta {
   name: Inactive User (manager)
   type: http
-  seq: 6
+  seq: 9
 }
 
 put {
-  url: {{baseUrl}}/users/inactive-user
-  body: json
+  url: {{baseUrl}}/users/{{customerId}}/inactive-user
+  body: none
   auth: bearer
 }
 
@@ -14,16 +14,17 @@ auth:bearer {
   token: {{managerToken}}
 }
 
-body:json {
-  "{{customerId}}"
-}
-
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
+
+  test("trạng thái INACTIVE", function () {
+    const d = res.getBody().data;
+    expect(d.status).to.equal("INACTIVE");
+  });
 }
 
 docs {
-  Body la mot chuoi UUID tran. Sau request nay customer bi khoa -> chay Active User ngay sau do.
+  Khóa tài khoản sẽ thu hồi refresh token của khách. Request sau mở khóa lại.
 }

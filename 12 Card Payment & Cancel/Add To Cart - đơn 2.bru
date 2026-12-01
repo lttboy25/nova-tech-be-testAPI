@@ -1,0 +1,26 @@
+meta {
+  name: Add To Cart - đơn 2
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/cart/product/{{productId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+script:post-response {
+  const d = res.getBody().data;
+  if (d && d.items) { const it = d.items.find(function (i) { return i.productId === bru.getVar("productId"); }); if (it) bru.setVar("cartItemId", it.cartItemId || it.id); }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

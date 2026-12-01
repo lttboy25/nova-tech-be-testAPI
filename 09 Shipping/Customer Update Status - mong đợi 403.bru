@@ -1,0 +1,27 @@
+meta {
+  name: Customer Update Status - mong đợi 403
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/shippings/{{shippingId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "status": "SHIPPING"
+  }
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.be.oneOf([403]);
+  });
+}

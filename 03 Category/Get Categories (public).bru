@@ -1,24 +1,22 @@
 meta {
   name: Get Categories (public)
   type: http
-  seq: 2
+  seq: 3
 }
 
 get {
-  url: {{baseUrl}}/categories?search=&page=0&size=10
+  url: {{baseUrl}}/categories?search={{runTag}}&page=0&size=10
   body: none
   auth: none
-}
-
-params:query {
-  search: 
-  page: 0
-  size: 10
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("tìm thấy danh mục vừa tạo", function () {
+    const d = res.getBody().data;
+    expect(d.content.length).to.be.above(0);
+  });
+}

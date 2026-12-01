@@ -1,11 +1,11 @@
 meta {
   name: Get Cart
   type: http
-  seq: 2
+  seq: 3
 }
 
 get {
-  url: {{baseUrl}}/v1/cart
+  url: {{baseUrl}}/cart
   body: none
   auth: bearer
 }
@@ -15,13 +15,16 @@ auth:bearer {
 }
 
 script:post-response {
-  const r = res.getBody().result || res.getBody();
-  if (r.items && r.items.length) bru.setVar("cartItemId", r.items[0].cartItemId);
+  const d = res.getBody().data;
+  if (d && d.items) { const it = d.items.find(function (i) { return i.productId === bru.getVar("productId"); }); if (it) bru.setVar("cartItemId", it.cartItemId || it.id); }
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("lưu được cartItemId", function () {
+    expect(bru.getVar("cartItemId")).to.be.a("string");
+  });
+}

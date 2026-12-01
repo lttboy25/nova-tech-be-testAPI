@@ -1,0 +1,31 @@
+meta {
+  name: Create Shipping - lần 2, mong đợi lỗi
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/shippings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "recipientName": "Khách Kiểm Thử",
+    "recipientPhone": "0901000001",
+    "shippingAddress": "TP Hồ Chí Minh",
+    "shippingMethod": "STANDARD"
+  }
+}
+
+tests {
+  test("status 400/409", function () {
+    expect(res.getStatus()).to.be.oneOf([400, 409]);
+  });
+}

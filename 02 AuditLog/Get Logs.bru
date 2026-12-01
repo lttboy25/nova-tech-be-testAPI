@@ -10,30 +10,22 @@ get {
   auth: bearer
 }
 
-params:query {
-  page: 0
-  size: 10
-  ~userId: {{customerId}}
-  ~action: LOGIN
-  ~from: 2026-01-01T00:00:00
-  ~to: 2026-12-31T23:59:59
-}
-
 auth:bearer {
   token: {{managerToken}}
 }
 
 script:post-response {
-  const c = (res.getBody().result||{}).content;
-  if (c && c.length) bru.setVar("logId", c[0].logId);
+  const d = res.getBody().data;
+  if (d && d.content && d.content.length) { bru.setVar("logId", d.content[0].logId); bru.setVar("logIp", d.content[0].ipAddress); }
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
-docs {
-  action = CREATE | UPDATE | DELETE | LOGIN | LOGOUT. Bo dau ~ de bat bo loc.
+  test("có dữ liệu", function () {
+    const d = res.getBody().data;
+    expect(d.content.length).to.be.above(0);
+  });
 }

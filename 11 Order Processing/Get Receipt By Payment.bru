@@ -1,0 +1,21 @@
+meta {
+  name: Get Receipt By Payment
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/payments/{{paymentId}}/receipt
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

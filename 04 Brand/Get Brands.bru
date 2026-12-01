@@ -5,30 +5,18 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/brands?page=0&size=10&sortBy=createdAt&direction=desc
+  url: {{baseUrl}}/brands?keyword={{runTag}}&page=0&size=10&sortBy=createdAt&direction=desc
   body: none
-  auth: bearer
-}
-
-params:query {
-  page: 0
-  size: 10
-  sortBy: createdAt
-  direction: desc
-  ~keyword: apple
-  ~status: ACTIVE
-}
-
-auth:bearer {
-  token: {{managerToken}}
+  auth: none
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
-docs {
-  status = ACTIVE | INACTIVE | PENDING
+  test("tìm thấy hãng vừa tạo", function () {
+    const d = res.getBody().data;
+    expect(d.content.length).to.be.above(0);
+  });
 }

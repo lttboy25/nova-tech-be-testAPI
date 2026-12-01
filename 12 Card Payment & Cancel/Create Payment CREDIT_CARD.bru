@@ -1,0 +1,33 @@
+meta {
+  name: Create Payment CREDIT_CARD
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "orderId": "{{orderId2}}",
+    "paymentMethod": "CREDIT_CARD"
+  }
+}
+
+script:post-response {
+  const d = res.getBody().data;
+  if (d) bru.setVar("paymentId2", d.paymentId);
+}
+
+tests {
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+}

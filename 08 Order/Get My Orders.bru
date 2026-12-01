@@ -5,32 +5,22 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/v1/order?page=0&size=10
-  body: json
+  url: {{baseUrl}}/order?page=0&size=10
+  body: none
   auth: bearer
-}
-
-params:query {
-  page: 0
-  size: 10
 }
 
 auth:bearer {
   token: {{customerToken}}
 }
 
-body:json {
-  {
-    "status": null
-  }
-}
-
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
-docs {
-  API doc @RequestBody ngay ca khi GET: body JSON loc status/userId/fromDate/toDate.
+  test("có đơn vừa tạo", function () {
+    const d = res.getBody().data;
+    expect(d.content.map(function (o) { return o.orderId; })).to.include(bru.getVar("orderId"));
+  });
 }

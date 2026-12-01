@@ -1,0 +1,24 @@
+meta {
+  name: Get Product Detail - sau khi sửa
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/products/{{productId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("giá và thông số đã cập nhật", function () {
+    const d = res.getBody().data;
+    expect(d.price).to.equal(14990000);
+    expect(d.specifications.RAM).to.equal("32GB DDR5");
+    expect(d.specifications.Pin).to.equal("60Wh");
+  });
+}

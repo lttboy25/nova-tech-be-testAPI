@@ -1,11 +1,11 @@
 meta {
   name: Delete Product In Cart
   type: http
-  seq: 4
+  seq: 6
 }
 
 delete {
-  url: {{baseUrl}}/v1/cart/product/{{productId}}
+  url: {{baseUrl}}/cart/product/{{productId}}
   body: none
   auth: bearer
 }
@@ -18,8 +18,9 @@ tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
-docs {
-  Xoa xong hay chay lai Add Product To Cart + Get Cart de tao don o folder 08.
+  test("giỏ trống", function () {
+    const d = res.getBody().data;
+    expect(d.items.length).to.equal(0);
+  });
 }

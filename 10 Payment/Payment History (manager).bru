@@ -1,0 +1,21 @@
+meta {
+  name: Payment History (manager)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/payments?method=CASH&page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

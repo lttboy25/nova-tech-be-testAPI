@@ -1,0 +1,36 @@
+meta {
+  name: Admin - Update Status Batch CONFIRMED
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/order/admin/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "orderIds": [
+      "{{orderId2}}"
+    ],
+    "newStatus": "CONFIRMED"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("1 đơn được cập nhật", function () {
+    const d = res.getBody().data;
+    expect(d.length).to.equal(1);
+    expect(d[0].status).to.equal("CONFIRMED");
+  });
+}

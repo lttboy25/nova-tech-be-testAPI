@@ -1,0 +1,21 @@
+meta {
+  name: Cancel Order 3 - lần 2, mong đợi 400
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/order/{{orderId3}}/cancel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

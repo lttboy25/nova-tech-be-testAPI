@@ -1,0 +1,21 @@
+meta {
+  name: Revenue - theo tháng
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/statistics/revenue?period=MONTH
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Revenue - period sai, mong đợi 400
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/statistics/revenue?period=WEEKLY
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

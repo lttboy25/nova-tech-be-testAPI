@@ -1,0 +1,21 @@
+meta {
+  name: Cleanup - Deactivate Brand
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/brands/{{brandId}}/deactivate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

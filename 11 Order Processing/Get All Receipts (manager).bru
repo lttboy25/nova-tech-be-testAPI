@@ -1,0 +1,21 @@
+meta {
+  name: Get All Receipts (manager)
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/v1/receipts?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

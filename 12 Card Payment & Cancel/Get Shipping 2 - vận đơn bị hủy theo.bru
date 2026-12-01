@@ -1,0 +1,26 @@
+meta {
+  name: Get Shipping 2 - vận đơn bị hủy theo
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/shippings/order/{{orderId2}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("CANCELLED", function () {
+    const d = res.getBody().data;
+    expect(d.status).to.equal("CANCELLED");
+  });
+}

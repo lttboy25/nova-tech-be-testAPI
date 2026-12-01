@@ -1,0 +1,26 @@
+meta {
+  name: Get Order History (customer)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/order/history?page=0&size=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("lịch sử có đơn đã giao", function () {
+    const d = res.getBody().data;
+    expect(d.content.map(function (o) { return o.orderId; })).to.include(bru.getVar("orderId"));
+  });
+}

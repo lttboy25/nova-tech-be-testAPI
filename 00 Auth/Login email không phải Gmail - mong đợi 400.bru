@@ -1,0 +1,24 @@
+meta {
+  name: Login email không phải Gmail - mong đợi 400
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "abc@yahoo.com",
+    "password": "Test@123"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

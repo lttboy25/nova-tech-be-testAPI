@@ -1,0 +1,28 @@
+meta {
+  name: Create Review - 6 sao, mong đợi 400
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/reviews/product/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "rating": 6,
+    "comment": "Sai số sao"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

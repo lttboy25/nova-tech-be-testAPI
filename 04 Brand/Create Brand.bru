@@ -6,7 +6,7 @@ meta {
 
 post {
   url: {{baseUrl}}/brands
-  body: multipartForm
+  body: multipart-form
   auth: bearer
 }
 
@@ -15,21 +15,21 @@ auth:bearer {
 }
 
 body:multipart-form {
-  brand: {"brandName":"Apple {{$timestamp}}","description":"Thuong hieu Apple"}
-  ~logo: @file(logo.png)
+  brand: {"brandName":"Hãng kiểm thử {{runTag}}","description":"Tạo bởi bộ test API"}
 }
 
 script:post-response {
-  const r = res.getBody().result || res.getBody();
-  if (r.brandId) bru.setVar("brandId", r.brandId);
+  const d = res.getBody().data;
+  if (d) bru.setVar("brandId", d.brandId);
 }
 
 tests {
-  test("status 201", function () {
-    expect(res.getStatus()).to.be.oneOf([201]);
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
   });
-}
 
-docs {
-  Part `brand` la chuoi JSON. Part `logo` tuy chon: bo dau ~ va chon file anh that.
+  test("có brandId", function () {
+    const d = res.getBody().data;
+    expect(d.brandId).to.be.a("string");
+  });
 }

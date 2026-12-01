@@ -1,0 +1,27 @@
+meta {
+  name: Update Profile - họ tên có số, mong đợi 400
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/users/update
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Khach 123"
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

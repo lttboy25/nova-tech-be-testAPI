@@ -6,7 +6,7 @@ meta {
 
 put {
   url: {{baseUrl}}/brands/{{brandId}}
-  body: multipartForm
+  body: multipart-form
   auth: bearer
 }
 
@@ -15,8 +15,7 @@ auth:bearer {
 }
 
 body:multipart-form {
-  brand: {"brandName":"Apple Inc","description":"Mo ta cap nhat"}
-  ~logo: @file(logo.png)
+  brand: {"brandName":"Hãng kiểm thử {{runTag}} sửa","description":"Đã cập nhật"}
 }
 
 tests {
@@ -24,4 +23,3 @@ tests {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
 }
-

@@ -16,20 +16,23 @@ auth:bearer {
 
 body:json {
   {
-    "categoryName": "Laptop {{$timestamp}}",
-    "description": "Danh muc laptop cac loai",
-    "status": "ACTIVE"
+    "categoryName": "Danh mục kiểm thử {{runTag}}",
+    "description": "Tạo bởi bộ test API"
   }
 }
 
 script:post-response {
-  const r = res.getBody().result || res.getBody();
-  if (r.categoryId || r.cateId || r.id) bru.setVar("categoryId", r.categoryId || r.cateId || r.id);
+  const d = res.getBody().data;
+  if (d) bru.setVar("categoryId", d.categoryId);
 }
 
 tests {
   test("status 200/201", function () {
     expect(res.getStatus()).to.be.oneOf([200, 201]);
   });
-}
 
+  test("có categoryId", function () {
+    const d = res.getBody().data;
+    expect(d.categoryId).to.be.a("string");
+  });
+}

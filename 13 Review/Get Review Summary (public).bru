@@ -1,0 +1,23 @@
+meta {
+  name: Get Review Summary (public)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/reviews/product/{{productId}}/summary
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("trung bình 5, tổng 1", function () {
+    const d = res.getBody().data;
+    expect(d.averageRating).to.equal(5);
+    expect(d.reviewCount).to.equal(1);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Get Cart - đã xóa sản phẩm vừa đặt
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("không còn sản phẩm", function () {
+    const d = res.getBody().data;
+    expect(d.items.filter(function (i) { return i.productId === bru.getVar("productId"); }).length).to.equal(0);
+  });
+}

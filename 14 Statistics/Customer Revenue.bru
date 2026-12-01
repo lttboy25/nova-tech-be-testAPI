@@ -1,0 +1,21 @@
+meta {
+  name: Customer Revenue
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/statistics/customer-revenue?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

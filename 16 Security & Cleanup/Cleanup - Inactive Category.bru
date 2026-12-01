@@ -1,0 +1,25 @@
+meta {
+  name: Cleanup - Inactive Category
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/categories/{{categoryId}}/inactive
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  Danh mục và hãng chỉ xóa hẳn được khi không còn sản phẩm, mà sản phẩm kiểm thử đã có đơn hàng nên chỉ ẩn đi.
+}

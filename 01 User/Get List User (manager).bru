@@ -1,20 +1,13 @@
 meta {
   name: Get List User (manager)
   type: http
-  seq: 4
+  seq: 7
 }
 
 get {
   url: {{baseUrl}}/users?keyword=&role=CUSTOMER&page=0&size=10
   body: none
   auth: bearer
-}
-
-params:query {
-  keyword: 
-  role: CUSTOMER
-  page: 0
-  size: 10
 }
 
 auth:bearer {
@@ -25,5 +18,9 @@ tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("có danh sách content", function () {
+    const d = res.getBody().data;
+    expect(d.content).to.be.an("array");
+  });
+}

@@ -7,16 +7,22 @@ meta {
 get {
   url: {{baseUrl}}/products/{{productId}}
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{managerToken}}
+  auth: none
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("có đủ thông số kỹ thuật đúng thứ tự", function () {
+    const d = res.getBody().data;
+    expect(Object.keys(d.specifications)).to.eql(["CPU", "RAM", "Ổ cứng", "Màn hình"]);
+    expect(d.specifications.RAM).to.equal("16GB DDR4");
+  });
+
+  test("chưa có đánh giá", function () {
+    const d = res.getBody().data;
+    expect(d.reviewCount).to.equal(0);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Print Receipt Data
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/v1/receipts/orders/{{orderId}}/print
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

@@ -1,11 +1,11 @@
 meta {
   name: Add Product To Cart
   type: http
-  seq: 1
+  seq: 2
 }
 
 put {
-  url: {{baseUrl}}/v1/cart/product/{{productId}}
+  url: {{baseUrl}}/cart/product/{{productId}}
   body: none
   auth: bearer
 }
@@ -14,12 +14,18 @@ auth:bearer {
   token: {{customerToken}}
 }
 
+script:post-response {
+  const d = res.getBody().data;
+  if (d && d.items) { const it = d.items.find(function (i) { return i.productId === bru.getVar("productId"); }); if (it) bru.setVar("cartItemId", it.cartItemId || it.id); }
+}
+
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
-docs {
-  Goi nhieu lan se tang so luong. Can stock >= so luong.
+  test("giỏ có sản phẩm vừa thêm", function () {
+    const d = res.getBody().data;
+    expect(d.items.length).to.equal(1);
+  });
 }

@@ -1,0 +1,28 @@
+meta {
+  name: Login sai mật khẩu - mong đợi lỗi
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{customerEmail}}",
+    "password": "SaiMatKhau@123"
+  }
+}
+
+tests {
+  test("status 400/401", function () {
+    expect(res.getStatus()).to.be.oneOf([400, 401]);
+  });
+
+  test("success = false", function () {
+    expect(res.getBody().success).to.equal(false);
+  });
+}

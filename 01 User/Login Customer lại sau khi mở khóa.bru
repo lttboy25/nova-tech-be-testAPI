@@ -1,0 +1,29 @@
+meta {
+  name: Login Customer lại sau khi mở khóa
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{customerEmail}}",
+    "password": "{{customerPassword}}"
+  }
+}
+
+script:post-response {
+  const d = res.getBody().data;
+  if (d) { bru.setVar("customerToken", d.accessToken); bru.setVar("customerRefreshToken", d.refreshToken); }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

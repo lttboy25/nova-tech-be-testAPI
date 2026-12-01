@@ -1,0 +1,33 @@
+meta {
+  name: Refresh Token (customer)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refreshToken": "{{customerRefreshToken}}"
+  }
+}
+
+script:post-response {
+  const d = res.getBody().data;
+  if (d) { bru.setVar("customerToken", d.accessToken); bru.setVar("customerRefreshToken", d.refreshToken); }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("trả về cặp token mới", function () {
+    const d = res.getBody().data;
+    expect(d.accessToken).to.be.a("string");
+  });
+}

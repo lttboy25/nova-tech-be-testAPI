@@ -1,0 +1,21 @@
+meta {
+  name: Get Order Detail - mã sai định dạng, mong đợi 400
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/order/ABC
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

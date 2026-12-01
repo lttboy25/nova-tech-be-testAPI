@@ -1,13 +1,6 @@
-vars:pre-request {
-  baseUrl: http://localhost:3636/api
-}
-
 docs {
   # Nova_tech API test collection
-  
-  Chay theo thu tu folder (Runner): 00 Auth -> 01 User -> ... -> 12 Security & Cleanup. Folder 13 Forgot Password chay THU CONG tung request (can doc OTP trong email).
-  
-  - `{{baseUrl}}` = http://localhost:3636/api (tat ca route deu nam duoi /api).
-  - Token + id (categoryId, brandId, productId, orderId, ...) duoc luu tu dong bang script post-response.
-  - Tai khoan Manager phai co san trong DB (role MANAGER). Customer duoc dang ky o folder 00 Auth.
+
+  Chạy bằng Runner cả collection. Folder 15 cần MongoDB và khóa AI (đặt skipTrackingAi = true để bỏ qua). Folder 17 chỉ chạy khi runOtpFlow = true.
+  Xem README.md để biết cách cấu hình biến môi trường.
 }

@@ -1,0 +1,42 @@
+meta {
+  name: Create Shipping (customer)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/shippings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "recipientName": "Khách Kiểm Thử",
+    "recipientPhone": "0901000001",
+    "shippingAddress": "12 Nguyễn Văn Bảo, Gò Vấp, TP Hồ Chí Minh",
+    "shippingMethod": "STANDARD"
+  }
+}
+
+script:post-response {
+  const d = res.getBody().data;
+  if (d) bru.setVar("shippingId", d.shippingId);
+}
+
+tests {
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+
+  test("vận đơn PENDING, phí 15.000đ", function () {
+    const d = res.getBody().data;
+    expect(d.status).to.equal("PENDING");
+    expect(d.shippingFee).to.equal(15000);
+  });
+}

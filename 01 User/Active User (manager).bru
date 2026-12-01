@@ -1,12 +1,12 @@
 meta {
   name: Active User (manager)
   type: http
-  seq: 7
+  seq: 10
 }
 
 put {
-  url: {{baseUrl}}/users/active-user
-  body: json
+  url: {{baseUrl}}/users/{{customerId}}/active-user
+  body: none
   auth: bearer
 }
 
@@ -14,13 +14,13 @@ auth:bearer {
   token: {{managerToken}}
 }
 
-body:json {
-  "{{customerId}}"
-}
-
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("trạng thái ACTIVE", function () {
+    const d = res.getBody().data;
+    expect(d.status).to.equal("ACTIVE");
+  });
+}

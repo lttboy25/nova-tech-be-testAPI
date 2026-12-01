@@ -1,0 +1,26 @@
+meta {
+  name: Get My Review Status - Manager không được
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/reviews/me/product/{{productId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("canReview = false", function () {
+    const d = res.getBody().data;
+    expect(d.canReview).to.equal(false);
+  });
+}

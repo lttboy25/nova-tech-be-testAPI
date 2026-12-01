@@ -1,0 +1,23 @@
+meta {
+  name: Get Product Detail - có điểm đánh giá
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/products/{{productId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("averageRating 4, reviewCount 1", function () {
+    const d = res.getBody().data;
+    expect(d.averageRating).to.equal(4);
+    expect(d.reviewCount).to.equal(1);
+  });
+}

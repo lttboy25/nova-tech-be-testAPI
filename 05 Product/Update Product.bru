@@ -16,10 +16,17 @@ auth:bearer {
 
 body:json {
   {
-    "name": "iPhone 15 Pro",
-    "description": "Ban cap nhat",
-    "price": 25000000,
-    "stock": 100
+    "name": "Laptop kiểm thử {{runTag}}",
+    "description": "Đã cập nhật mô tả",
+    "price": 14990000,
+    "stock": 20,
+    "specifications": {
+      "CPU": "Intel Core i5-12450H",
+      "RAM": "32GB DDR5",
+      "Ổ cứng": "SSD 512GB NVMe",
+      "Màn hình": "15.6 inch FHD 144Hz",
+      "Pin": "60Wh"
+    }
   }
 }
 
@@ -28,4 +35,3 @@ tests {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
 }
-

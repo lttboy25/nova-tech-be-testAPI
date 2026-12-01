@@ -1,0 +1,27 @@
+meta {
+  name: Create Order - giỏ trống, mong đợi 400
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/order/from-cart
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "cartItemIds": []
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

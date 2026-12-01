@@ -1,0 +1,21 @@
+meta {
+  name: Customer xem thống kê - mong đợi 403
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/statistics/revenue
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 403", function () {
+    expect(res.getStatus()).to.be.oneOf([403]);
+  });
+}

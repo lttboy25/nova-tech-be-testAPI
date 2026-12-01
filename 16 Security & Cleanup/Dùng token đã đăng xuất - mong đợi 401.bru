@@ -1,0 +1,25 @@
+meta {
+  name: Dùng token đã đăng xuất - mong đợi 401
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/users/my
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 401", function () {
+    expect(res.getStatus()).to.be.oneOf([401]);
+  });
+}
+
+docs {
+  Token đã đăng xuất nằm trong danh sách thu hồi trên Redis.
+}

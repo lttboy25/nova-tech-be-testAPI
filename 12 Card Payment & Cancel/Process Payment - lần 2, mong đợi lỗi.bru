@@ -1,0 +1,21 @@
+meta {
+  name: Process Payment - lần 2, mong đợi lỗi
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/payments/{{paymentId2}}/process
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 400/409", function () {
+    expect(res.getStatus()).to.be.oneOf([400, 409]);
+  });
+}

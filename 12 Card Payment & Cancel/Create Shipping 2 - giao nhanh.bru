@@ -1,0 +1,36 @@
+meta {
+  name: Create Shipping 2 - giao nhanh
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/shippings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "orderId": "{{orderId2}}",
+    "recipientName": "Khách Kiểm Thử",
+    "recipientPhone": "0901000001",
+    "shippingAddress": "45 Lê Lợi, TP Huế",
+    "shippingMethod": "EXPRESS"
+  }
+}
+
+tests {
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+
+  test("phí 45.000đ", function () {
+    const d = res.getBody().data;
+    expect(d.shippingFee).to.equal(45000);
+  });
+}

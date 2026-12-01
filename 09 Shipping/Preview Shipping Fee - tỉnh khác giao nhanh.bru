@@ -1,0 +1,32 @@
+meta {
+  name: Preview Shipping Fee - tỉnh khác giao nhanh
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/shippings/fee
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "shippingAddress": "45 Lê Lợi, TP Huế",
+    "shippingMethod": "EXPRESS"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("15.000 + 20.000 + 10.000 = 45.000đ", function () {
+    expect(res.getBody().data).to.equal(45000);
+  });
+}

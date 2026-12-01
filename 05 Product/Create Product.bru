@@ -16,23 +16,34 @@ auth:bearer {
 
 body:json {
   {
-    "name": "iPhone 15 {{$timestamp}}",
-    "description": "Dien thoai Apple",
-    "price": 20000000,
-    "stock": 100,
+    "name": "Laptop kiểm thử {{runTag}}",
+    "description": "Sản phẩm tạo bởi bộ test API",
+    "price": 15990000,
+    "stock": 20,
     "brandId": "{{brandId}}",
-    "categoryId": "{{categoryId}}"
+    "categoryId": "{{categoryId}}",
+    "specifications": {
+      "CPU": "Intel Core i5-12450H",
+      "RAM": "16GB DDR4",
+      "Ổ cứng": "SSD 512GB NVMe",
+      "Màn hình": "15.6 inch FHD 144Hz"
+    }
   }
 }
 
 script:post-response {
-  const r = res.getBody().result || res.getBody();
-  if (r.productId) bru.setVar("productId", r.productId);
+  const d = res.getBody().data;
+  if (d) bru.setVar("productId", d.productId);
 }
 
 tests {
-  test("status 201", function () {
-    expect(res.getStatus()).to.be.oneOf([201]);
+  test("status 200/201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+
+  test("có productId, tồn kho 20", function () {
+    const d = res.getBody().data;
+    expect(d.productId).to.be.a("string");
+    expect(d.stock).to.equal(20);
   });
 }
-

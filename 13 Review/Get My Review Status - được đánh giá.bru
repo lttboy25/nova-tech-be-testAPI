@@ -1,0 +1,26 @@
+meta {
+  name: Get My Review Status - được đánh giá
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/reviews/me/product/{{productId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("canReview = true", function () {
+    const d = res.getBody().data;
+    expect(d.canReview).to.equal(true);
+  });
+}

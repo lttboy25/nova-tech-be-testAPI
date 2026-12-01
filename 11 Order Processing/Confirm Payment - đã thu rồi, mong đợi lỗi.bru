@@ -1,0 +1,21 @@
+meta {
+  name: Confirm Payment - đã thu rồi, mong đợi lỗi
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/payments/{{paymentId}}/confirm
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+tests {
+  test("status 400/409", function () {
+    expect(res.getStatus()).to.be.oneOf([400, 409]);
+  });
+}

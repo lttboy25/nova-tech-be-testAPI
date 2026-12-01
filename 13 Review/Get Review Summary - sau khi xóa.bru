@@ -1,0 +1,22 @@
+meta {
+  name: Get Review Summary - sau khi xóa
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/reviews/product/{{productId}}/summary
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("tổng 0", function () {
+    const d = res.getBody().data;
+    expect(d.reviewCount).to.equal(0);
+  });
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Register Manager (manager)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/register-manager
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Quản Lý Mới",
+    "email": "{{registerManagerEmail}}",
+    "phone": "{{registerManagerPhone}}",
+    "address": "TP Hồ Chí Minh",
+    "password": "{{registerPassword}}"
+  }
+}
+
+script:pre-request {
+  // chỉ chạy khi runOtpFlow = true (cần email thật để nhận OTP)
+  if (bru.getEnvVar("runOtpFlow") !== "true") bru.runner.skipRequest();
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

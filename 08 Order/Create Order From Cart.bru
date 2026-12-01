@@ -1,11 +1,11 @@
 meta {
   name: Create Order From Cart
   type: http
-  seq: 3
+  seq: 1
 }
 
 post {
-  url: {{baseUrl}}/v1/order/from-cart
+  url: {{baseUrl}}/order/from-cart
   body: json
   auth: bearer
 }
@@ -16,18 +16,25 @@ auth:bearer {
 
 body:json {
   {
-    "cartItemIds": ["{{cartItemId}}"]
+    "cartItemIds": [
+      "{{cartItemId}}"
+    ]
   }
 }
 
 script:post-response {
-  const r = res.getBody().result || res.getBody();
-  if (r.orderId) bru.setVar("orderId", r.orderId);
+  const d = res.getBody().data;
+  if (d) bru.setVar("orderId", d.orderId);
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("mã đơn ORD-ddMMyyyy-xxxxx, trạng thái PENDING", function () {
+    const d = res.getBody().data;
+    expect(/^ORD-\d{8}-\d{5}$/.test(d.orderId)).to.equal(true);
+    expect(d.status).to.equal("PENDING");
+  });
+}

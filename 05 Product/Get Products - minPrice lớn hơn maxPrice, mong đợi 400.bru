@@ -1,0 +1,17 @@
+meta {
+  name: Get Products - minPrice lớn hơn maxPrice, mong đợi 400
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/products?minPrice=9000000&maxPrice=1000000
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

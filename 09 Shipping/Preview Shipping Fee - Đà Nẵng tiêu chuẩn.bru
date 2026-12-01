@@ -1,0 +1,32 @@
+meta {
+  name: Preview Shipping Fee - Đà Nẵng tiêu chuẩn
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/shippings/fee
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "shippingAddress": "88 Trần Phú, Hải Châu, Đà Nẵng",
+    "shippingMethod": "STANDARD"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("15.000đ", function () {
+    expect(res.getBody().data).to.equal(15000);
+  });
+}

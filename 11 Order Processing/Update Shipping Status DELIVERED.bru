@@ -1,0 +1,32 @@
+meta {
+  name: Update Shipping Status DELIVERED
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/shippings/{{shippingId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "status": "DELIVERED"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("vận đơn DELIVERED", function () {
+    const d = res.getBody().data;
+    expect(d.status).to.equal("DELIVERED");
+  });
+}

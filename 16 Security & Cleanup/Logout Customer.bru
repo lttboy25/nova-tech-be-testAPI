@@ -1,0 +1,24 @@
+meta {
+  name: Logout Customer
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/auth/logout
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "accessToken": "{{customerToken}}",
+    "refreshToken": "{{customerRefreshToken}}"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

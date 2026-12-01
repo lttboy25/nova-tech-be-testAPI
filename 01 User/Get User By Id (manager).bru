@@ -1,7 +1,7 @@
 meta {
   name: Get User By Id (manager)
   type: http
-  seq: 5
+  seq: 8
 }
 
 get {
@@ -18,5 +18,9 @@ tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("đúng tài khoản", function () {
+    const d = res.getBody().data;
+    expect(d.id).to.equal(bru.getVar("customerId"));
+  });
+}

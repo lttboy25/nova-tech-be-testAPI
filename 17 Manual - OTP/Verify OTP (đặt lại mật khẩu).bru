@@ -1,0 +1,33 @@
+meta {
+  name: Verify OTP (đặt lại mật khẩu)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/verify-otp
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{forgotEmail}}",
+    "otp": "{{forgotOtp}}"
+  }
+}
+
+script:pre-request {
+  // chỉ chạy khi runOtpFlow = true (cần email thật để nhận OTP)
+  if (bru.getEnvVar("runOtpFlow") !== "true") bru.runner.skipRequest();
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}
+
+docs {
+  Mã đúng thì hệ thống gửi mật khẩu mới qua email.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Upload Image - file không phải ảnh, mong đợi 400
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/products/{{productId}}/images
+  body: multipart-form
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:multipart-form {
+  images: @file(assets/not-image.txt)
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}

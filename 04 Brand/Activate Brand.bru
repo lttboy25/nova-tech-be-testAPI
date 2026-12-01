@@ -18,5 +18,9 @@ tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
   });
-}
 
+  test("ACTIVE", function () {
+    const d = res.getBody().data;
+    expect(d.brandStatus).to.equal("ACTIVE");
+  });
+}

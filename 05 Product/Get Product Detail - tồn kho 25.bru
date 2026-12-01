@@ -1,0 +1,22 @@
+meta {
+  name: Get Product Detail - tồn kho 25
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/products/{{productId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("20 + 10 - 5 = 25", function () {
+    const d = res.getBody().data;
+    expect(d.stock).to.equal(25);
+  });
+}

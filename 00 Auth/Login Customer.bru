@@ -1,7 +1,7 @@
 meta {
   name: Login Customer
   type: http
-  seq: 4
+  seq: 2
 }
 
 post {
@@ -12,18 +12,22 @@ post {
 
 body:json {
   {
-    "email": "esharkmail@gmail.com",
-    "password": "123456"
+    "email": "{{customerEmail}}",
+    "password": "{{customerPassword}}"
   }
 }
 
 script:post-response {
-  const r = res.getBody().result;
-  if (r) { bru.setVar("customerToken", r.accessToken); bru.setVar("customerRefreshToken", r.refreshToken); }
+  const d = res.getBody().data;
+  if (d) { bru.setVar("customerToken", d.accessToken); bru.setVar("customerRefreshToken", d.refreshToken); }
 }
 
 tests {
   test("status 200", function () {
     expect(res.getStatus()).to.be.oneOf([200]);
+  });
+
+  test("success = true", function () {
+    expect(res.getBody().success).to.equal(true);
   });
 }

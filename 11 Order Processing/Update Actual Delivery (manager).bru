@@ -1,0 +1,33 @@
+meta {
+  name: Update Actual Delivery (manager)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/shippings/{{shippingId}}/actual-delivery
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "actualDeliveryDate": "{{nowLocal}}"
+  }
+}
+
+script:pre-request {
+  // thời điểm hiện tại theo giờ máy, dạng yyyy-MM-ddTHH:mm:ss
+  const d = new Date(); const p = function (n) { return String(n).padStart(2, "0"); };
+  bru.setVar("nowLocal", d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()));
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.getStatus()).to.be.oneOf([200]);
+  });
+}

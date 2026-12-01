@@ -1,0 +1,28 @@
+meta {
+  name: Adjust Stock - SALE vượt tồn kho, mong đợi 400
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/products/{{productId}}/stock
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{managerToken}}
+}
+
+body:json {
+  {
+    "type": "SALE",
+    "quantity": 999
+  }
+}
+
+tests {
+  test("status 400", function () {
+    expect(res.getStatus()).to.be.oneOf([400]);
+  });
+}
